@@ -48,10 +48,10 @@ export function ReviewQueue({ selectedRun, onSelectRun }: ReviewQueueProps) {
   const [selectedItem, setSelectedItem] = useState<ReviewItem | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [filters, setFilters] = useState({
-    status: '',
-    changeType: '',
-    scoreBand: '',
-    runId: selectedRun || '',
+    status: 'all',
+    changeType: 'all',
+    scoreBand: 'all',
+    runId: selectedRun || 'all',
     search: ''
   });
   const { toast } = useToast();
@@ -60,10 +60,10 @@ export function ReviewQueue({ selectedRun, onSelectRun }: ReviewQueueProps) {
     setLoading(true);
     try {
       const filterParams = {
-        status: filters.status as ReviewStatus || undefined,
-        change: filters.changeType as ChangeType || undefined,
-        scoreBand: filters.scoreBand || undefined,
-        runId: filters.runId || undefined,
+        status: filters.status && filters.status !== 'all' ? filters.status as ReviewStatus : undefined,
+        change: filters.changeType && filters.changeType !== 'all' ? filters.changeType as ChangeType : undefined,
+        scoreBand: filters.scoreBand && filters.scoreBand !== 'all' ? filters.scoreBand : undefined,
+        runId: filters.runId && filters.runId !== 'all' ? filters.runId : undefined,
         search: filters.search || undefined
       };
       const data = await apiListReviewItems(filterParams);
@@ -85,7 +85,7 @@ export function ReviewQueue({ selectedRun, onSelectRun }: ReviewQueueProps) {
 
   useEffect(() => {
     if (selectedRun !== filters.runId) {
-      setFilters(prev => ({ ...prev, runId: selectedRun || '' }));
+      setFilters(prev => ({ ...prev, runId: selectedRun || 'all' }));
     }
   }, [selectedRun]);
 
@@ -175,7 +175,7 @@ export function ReviewQueue({ selectedRun, onSelectRun }: ReviewQueueProps) {
                   <SelectValue placeholder="All statuses" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All statuses</SelectItem>
+                  <SelectItem value="all">All statuses</SelectItem>
                   <SelectItem value="needs_review">Needs review</SelectItem>
                   <SelectItem value="failed_checks">Failed checks</SelectItem>
                   <SelectItem value="passed">Passed</SelectItem>
@@ -191,7 +191,7 @@ export function ReviewQueue({ selectedRun, onSelectRun }: ReviewQueueProps) {
                   <SelectValue placeholder="All types" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All types</SelectItem>
+                  <SelectItem value="all">All types</SelectItem>
                   <SelectItem value="semantic">Semantic</SelectItem>
                   <SelectItem value="formatting">Formatting</SelectItem>
                   <SelectItem value="new">New</SelectItem>
@@ -207,7 +207,7 @@ export function ReviewQueue({ selectedRun, onSelectRun }: ReviewQueueProps) {
                   <SelectValue placeholder="All scores" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All scores</SelectItem>
+                  <SelectItem value="all">All scores</SelectItem>
                   <SelectItem value=">=90">≥90</SelectItem>
                   <SelectItem value="70-89">70–89</SelectItem>
                   <SelectItem value="<70">&lt;70</SelectItem>
@@ -222,7 +222,7 @@ export function ReviewQueue({ selectedRun, onSelectRun }: ReviewQueueProps) {
                   <SelectValue placeholder="All runs" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All runs</SelectItem>
+                  <SelectItem value="all">All runs</SelectItem>
                   <SelectItem value="run-2024-01-15">run-2024-01-15</SelectItem>
                   <SelectItem value="run-2024-01-14">run-2024-01-14</SelectItem>
                 </SelectContent>
@@ -260,7 +260,7 @@ export function ReviewQueue({ selectedRun, onSelectRun }: ReviewQueueProps) {
                 size="sm"
                 onClick={() => {
                   onSelectRun(null);
-                  setFilters(prev => ({ ...prev, runId: '' }));
+                  setFilters(prev => ({ ...prev, runId: 'all' }));
                 }}
               >
                 Clear Run Filter
