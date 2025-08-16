@@ -3,8 +3,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ReviewQueue } from "@/components/ReviewQueue";
-import { RunsTab } from "@/components/RunsTab";
 import { SystemTab } from "@/components/SystemTab";
 import { TruthTableTab } from "@/components/TruthTableTab";
 
@@ -404,8 +402,7 @@ export const apiRetryTask = async (id: string): Promise<{ ok: true }> => {
 };
 
 const App = () => {
-  const [activeTab, setActiveTab] = useState("review");
-  const [selectedRun, setSelectedRun] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState("system");
 
   return (
     <TooltipProvider>
@@ -421,28 +418,10 @@ const App = () => {
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-4 bg-card shadow-sm">
-              <TabsTrigger value="review">Review Queue</TabsTrigger>
-              <TabsTrigger value="runs">Runs</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 bg-card shadow-sm">
               <TabsTrigger value="system">System</TabsTrigger>
               <TabsTrigger value="truth-table">Truth Table</TabsTrigger>
             </TabsList>
-
-            <TabsContent value="review" className="mt-6">
-              <ReviewQueue 
-                selectedRun={selectedRun}
-                onSelectRun={setSelectedRun}
-              />
-            </TabsContent>
-
-            <TabsContent value="runs" className="mt-6">
-              <RunsTab 
-                onOpenInReview={(runId) => {
-                  setSelectedRun(runId);
-                  setActiveTab("review");
-                }}
-              />
-            </TabsContent>
 
             <TabsContent value="system" className="mt-6">
               <SystemTab />
